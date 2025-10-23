@@ -5,10 +5,8 @@ ENV discovery.type=single-node
 ENV xpack.security.enabled=false
 ENV ES_JAVA_OPTS="-Xms512m -Xmx512m"
 
-# Render utilise souvent un port dynamique défini dans la variable $PORT
-# On force Elasticsearch à écouter dessus
-ENV PORT=10000
+# Render définit automatiquement $PORT (ex: 10000)
 EXPOSE 10000
 
-# Démarrage d'Elasticsearch avec le bon port HTTP
-CMD ["elasticsearch", "-Ehttp.port=${PORT}"]
+# Démarrage d'Elasticsearch avec le port dynamique
+CMD ["sh", "-c", "elasticsearch -Ehttp.port=${PORT} -Etransport.port=9300"]
